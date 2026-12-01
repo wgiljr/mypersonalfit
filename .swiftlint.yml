@@ -1,0 +1,64 @@
+# SwiftLint configuration for mypersonalfit.
+# Run from the repo root: `swiftlint` (or `swiftlint --fix` for autocorrectable rules).
+
+included:
+  - mypersonalfit
+  - mypersonalfitTests
+  - mypersonalfitUITests
+
+excluded:
+  - build
+  - DerivedData
+  - "**/*.xcassets"
+
+opt_in_rules:
+  - closure_spacing
+  - collection_alignment
+  - contains_over_first_not_nil
+  - empty_count
+  - empty_string
+  - explicit_init
+  - first_where
+  - modifier_order
+  - prefer_self_type_over_type_of_self
+  - redundant_nil_coalescing
+  - sorted_first_last
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+
+line_length:
+  warning: 140
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+
+identifier_name:
+  excluded:
+    - id
+    - x
+    - y
+    # Design-system size scale (AppSpacing, AppRadius, AppTypography)
+    - xs
+    - sm
+    - md
+    - lg
+    - xl
+
+type_name:
+  excluded:
+    # Xcode-generated names for the app entry point and test targets
+    - mypersonalfitApp
+    - mypersonalfitTests
+    - mypersonalfitUITests
+    - mypersonalfitUITestsLaunchTests
+
+type_body_length:
+  warning: 300
+  error: 500
+
+file_length:
+  warning: 500
+  error: 1000
+
+reporter: xcode

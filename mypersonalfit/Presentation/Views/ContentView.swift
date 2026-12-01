@@ -13,7 +13,7 @@ struct ContentView: View {
             Tab("Programs", systemImage: "figure.highintensity.intervaltraining", role: .none, content: {
                 ProgramsView()
             })
-            
+
             Tab("Account", systemImage: "person.crop.circle.fill", content: {
                 SettingsView()
             })

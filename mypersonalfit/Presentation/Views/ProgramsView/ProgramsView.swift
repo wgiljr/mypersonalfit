@@ -8,13 +8,15 @@
 import SwiftUI
 
 struct ProgramsView: View {
-    @State private var viewModel = ProgramsViewModel()
+    @Environment(\.programsRepository) private var repository
+    /// Created once in `.task`: environment values aren't readable in `init`.
+    @State private var viewModel: ProgramsViewModel?
 
     var body: some View {
         ZStack {
             AppColors.background.ignoresSafeArea()
 
-            switch viewModel.state {
+            switch viewModel?.state ?? .loading {
             case .loading:
                 ProgressView()
             case .loaded(let home):
@@ -27,7 +29,11 @@ struct ProgramsView: View {
                 )
             }
         }
-        .task { await viewModel.load() }
+        .task {
+            let viewModel = viewModel ?? ProgramsViewModel(repository: repository)
+            self.viewModel = viewModel
+            await viewModel.load()
+        }
     }
 
     private func content(for home: ProgramsHome) -> some View {
@@ -52,7 +58,7 @@ struct ProgramsView: View {
             .padding(.top, AppSpacing.xl)
             .padding(.bottom, AppSpacing.xxl)
         }
-        .refreshable { await viewModel.load() }
+        .refreshable { await viewModel?.load() }
     }
 
     private func greeting(userName: String) -> some View {
@@ -83,4 +89,5 @@ struct ProgramsView: View {
 
 #Preview {
     ProgramsView()
+        .environment(\.programsRepository, MockProgramsRepository())
 }
