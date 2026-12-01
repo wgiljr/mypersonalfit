@@ -21,8 +21,14 @@ xcodebuild -scheme mypersonalfit -destination 'platform=iOS Simulator,name=iPhon
 
 Always build after changing Swift code. Use `-quiet` and grep for `error:` to keep output small.
 
-#Lint
-swiftlint
+```bash
+# Lint (config in .swiftlint.yml; install with `brew install swiftlint`)
+swiftlint --quiet
+# Autocorrect fixable violations
+swiftlint --fix --quiet
+```
+
+Lint must stay clean: run `swiftlint` after changing Swift code and fix violations rather than disabling rules.
 
 **Prefer MCP tools** (`build_sim`, `test_sim`) over these raw commands.
 MCP returns structured JSON with categorized errors.
