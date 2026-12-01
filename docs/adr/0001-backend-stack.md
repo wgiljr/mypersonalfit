@@ -55,7 +55,7 @@ Why:
 The app makes a real GET to Supabase with `URLSession` and no SDK:
 
 - `mypersonalfit/Data/Sources/SupabaseWorkoutsDataSource.swift` — builds `GET {project}/rest/v1/workouts` with the `apikey` and `Authorization` headers and decodes the snake_case JSON into `Workout`.
-- `mypersonalfit/Data/Repositories/ProgramsRepository.swift` — `SupabaseProgramsRepository` turns that list into the Programs home (first workout is featured, the rest are popular).
+- `mypersonalfit/Data/Repositories/ProgramsRepository.swift` — `DefaultProgramsRepository` turns that list (via the `WorkoutsDataSource` protocol) into the Programs home (first workout is featured, the rest are popular).
 - `mypersonalfit/Data/Sources/BackendConfig.swift` — project URL and publishable key.
 - `docs/poc/seed.sql` — the temporary `workouts` table and rows used by the PoC.
 

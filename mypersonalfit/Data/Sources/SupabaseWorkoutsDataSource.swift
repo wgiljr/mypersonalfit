@@ -6,7 +6,7 @@
 import Foundation
 
 /// Reads workouts from Supabase's REST API (PostgREST) with plain URLSession, no SDK.
-struct SupabaseWorkoutsDataSource {
+struct SupabaseWorkoutsDataSource: WorkoutsDataSource {
     enum DataSourceError: Error, Equatable {
         case badStatus(Int)
     }

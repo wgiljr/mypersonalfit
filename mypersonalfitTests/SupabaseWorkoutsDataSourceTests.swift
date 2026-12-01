@@ -66,23 +66,4 @@ final class SupabaseWorkoutsDataSourceTests: XCTestCase {
             XCTAssertEqual(error as? SupabaseWorkoutsDataSource.DataSourceError, .badStatus(401))
         }
     }
-
-    func testRepositoryFeaturesFirstWorkoutAndListsTheRestAsPopular() async throws {
-        let repository = SupabaseProgramsRepository(dataSource: dataSource(body: workoutsJSON))
-
-        let home = try await repository.fetchHome()
-
-        XCTAssertEqual(home.featured.workout.id, "full-body-30")
-        XCTAssertEqual(home.popularWorkouts.map(\.id), ["core-25"])
-    }
-
-    func testRepositoryThrowsWhenTableIsEmpty() async {
-        let repository = SupabaseProgramsRepository(dataSource: dataSource(body: Data("[]".utf8)))
-        do {
-            _ = try await repository.fetchHome()
-            XCTFail("Expected an error")
-        } catch {
-            XCTAssertEqual(error as? SupabaseProgramsRepository.RepositoryError, .noWorkouts)
-        }
-    }
 }

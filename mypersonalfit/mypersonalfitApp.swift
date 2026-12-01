@@ -12,6 +12,7 @@ struct mypersonalfitApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(\.programsRepository, DefaultProgramsRepository())
         }
     }
 }

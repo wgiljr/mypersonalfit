@@ -17,17 +17,22 @@ struct MockProgramsRepository: ProgramsRepository {
     }
 }
 
-/// Proof of concept (MYP-6): builds the Programs home from the Supabase `workouts` table.
+/// Builds the Programs home from workouts. Callers only see `ProgramsRepository`; which data source
+/// backs it (remote today, a local/offline store later) is decided here, not by the ViewModel.
 /// Until the real API exists (MYP-9), the first workout is featured and the rest are popular.
-struct SupabaseProgramsRepository: ProgramsRepository {
+struct DefaultProgramsRepository: ProgramsRepository {
     enum RepositoryError: Error, Equatable {
         case noWorkouts
     }
 
-    var dataSource = SupabaseWorkoutsDataSource()
+    private let remote: any WorkoutsDataSource
+
+    init(remote: any WorkoutsDataSource = SupabaseWorkoutsDataSource()) {
+        self.remote = remote
+    }
 
     func fetchHome() async throws -> ProgramsHome {
-        let workouts = try await dataSource.fetchWorkouts()
+        let workouts = try await remote.fetchWorkouts()
         guard let featured = workouts.first else { throw RepositoryError.noWorkouts }
 
         return ProgramsHome(
