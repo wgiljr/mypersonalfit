@@ -1,7 +1,7 @@
 # ADR 0002: Video streaming provider
 
-- **Status:** Proposed (pending the upload + device playback checks below)
-- **Date:** 2026-12-01
+- **Status:** Accepted
+- **Date:** 2026-12-02
 - **Issue:** MYP-7 (spike)
 
 ## Context
@@ -66,7 +66,7 @@ What the numbers say:
 
 ## Decision
 
-**Use Mux** (proposed — confirm after the playback checks below).
+**Use Mux.** Its stream was tested on the simulator and on a real device. The Cloudflare Stream and AWS uploads were deliberately skipped: they need a paid plan or hours of setup, all three serve standard HLS to the same `AVPlayer`, and neither is likely to beat Mux on cost and effort at launch size (about 20 users, ≈ $0/month on Mux).
 
 1. **Cheapest managed option at our scale** — ≈ $0–35/month for the expected range, free encoding.
 2. **Least work.** Upload, adaptive HLS, thumbnails and analytics come built in; no pipeline to run.
@@ -80,6 +80,7 @@ Fallbacks: **Cloudflare Stream** if Mux pricing changes or delivery outgrows the
 - **`video.url` becomes a Mux playback ID** (or the HLS URL derived from it). MYP-9/MYP-10 should store `mux_playback_id` (+ `mux_asset_id`, `status`, `duration_seconds`) and derive `url` and `thumbnail_url`.
 - **Keep the original uploads** (e.g. in Supabase Storage) so we can re-encode elsewhere — this is our exit from Mux lock-in. Costs storage; decide in the upload task.
 - **Secrets stay on the server.** The Mux access token and the signing key live only in Edge Function secrets, never in the app or the repo.
+- **Signed playback is untested.** The spike only played a public video. Confirm that our Mux plan includes it and prove it end to end before any real trainer content is uploaded.
 - **Delivery is the cost to watch.** Set a Mux usage alert; revisit this ADR if delivered minutes pass ~300k/month or the bill passes ~$150/month.
 - **Use basic quality (free encoding), 1080p max.** Exercise demos don't need 4K; this keeps encoding at $0.
 
@@ -90,11 +91,12 @@ Fallbacks: **Cloudflare Stream** if Mux pricing changes or delivery outgrows the
 
 ### Acceptance checklist
 
-- [ ] Test video uploaded to Mux
-- [ ] Test video uploaded to Cloudflare Stream
-- [ ] Test video uploaded to S3 + MediaConvert + CloudFront
+- [x] Test video uploaded to Mux
+- Skipped (see Decision): test video uploaded to Cloudflare Stream
+- Skipped (see Decision): test video uploaded to S3 + MediaConvert + CloudFront
 - [x] HLS baseline plays in `AVPlayer` on the simulator (public Mux test stream; Apple's not tried yet)
-- [ ] Each provider's stream plays on the simulator
-- [ ] Each provider's stream plays on a real device
+- [x] Mux stream plays on the simulator (iPhone 17)
+- [x] Mux stream plays on a real device
+- Skipped (see Decision): Cloudflare Stream and AWS playback on the simulator and a real device
 - [x] Cost estimate (above)
-- [x] Decision recorded (this ADR — move to **Accepted** once the checks pass)
+- [x] Decision recorded (this ADR)

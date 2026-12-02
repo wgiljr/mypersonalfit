@@ -21,8 +21,8 @@ extension VideoPoCStream {
         VideoPoCStream(
             id: "mux",
             provider: "Mux",
-            note: "https://stream.mux.com/{PLAYBACK_ID}.m3u8",
-            url: nil
+            note: "https://stream.mux.com/J9M9S3mz301iKbe02hitT297Gu3unxcZ9K5008h00cUc02rA.m3u8",
+            url: URL(string: "https://stream.mux.com/J9M9S3mz301iKbe02hitT297Gu3unxcZ9K5008h00cUc02rA.m3u8")
         ),
         VideoPoCStream(
             id: "cloudflare",
